@@ -1,4 +1,10 @@
-export type ProjectId = "rpa" | "slides" | "lms" | "commerce" | "hr";
+export type ProjectId =
+  | "rpa"
+  | "slides"
+  | "lms"
+  | "commerce"
+  | "hr"
+  | "travware";
 
 export type Project = {
   id: ProjectId;
@@ -66,5 +72,15 @@ export const projects: readonly Project[] = [
       "An enterprise HR suite covering the full employee lifecycle — recruitment pipelines, attendance and leave management, payroll processing and performance analytics, wrapped in a dashboard built for daily operations.",
     tech: ["React", "TypeScript", "React Query", "Socket.io"],
     accent: "#34d399",
+  },
+  {
+    id: "travware",
+    title: "TravWare — Travel Booking Platform",
+    label: "TravWare",
+    tagline: "Flights, hotels and trips — one search away.",
+    description:
+      "An Expedia-style travel platform covering the full booking journey — multi-tab search across flights, hotels and packages, live results with smart filters, interactive route maps, secure checkout and booking management, built to stay fast under heavy search traffic.",
+    tech: ["Next.js", "TypeScript", "React Query", "Redux Toolkit", "i18n"],
+    accent: "#fb7185",
   },
 ];

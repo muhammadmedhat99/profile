@@ -57,6 +57,64 @@
   }
 }
 
+/* ---------- narrative build-up (exit-synchronized scenes) ----------
+   sc-stay: enter and hold to 100% — for children of windows that exit
+   themselves. sc-hold-N: visible for N% of the loop; pick N so the
+   element exits near the loop end (phase + N ≈ 95–99%) and the whole
+   scene resets together before rebuilding. */
+.sc-stay,
+.sc-hold-95,
+.sc-hold-85,
+.sc-hold-75,
+.sc-hold-65,
+.sc-hold-15,
+.sc-hold-10 {
+  opacity: 0;
+}
+.sc-stay {
+  animation-name: sc-stay;
+}
+@keyframes sc-stay {
+  0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+  2.5%, 100% { opacity: 1; transform: none; }
+}
+.sc-hold-95 { animation-name: sc-hold-95; }
+@keyframes sc-hold-95 {
+  0% { opacity: 0; transform: translateY(8px); }
+  2%, 92% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: none; }
+}
+.sc-hold-85 { animation-name: sc-hold-85; }
+@keyframes sc-hold-85 {
+  0% { opacity: 0; transform: translateY(8px); }
+  2%, 82% { opacity: 1; transform: none; }
+  85%, 100% { opacity: 0; transform: none; }
+}
+.sc-hold-75 { animation-name: sc-hold-75; }
+@keyframes sc-hold-75 {
+  0% { opacity: 0; transform: translateY(8px); }
+  2%, 72% { opacity: 1; transform: none; }
+  75%, 100% { opacity: 0; transform: none; }
+}
+.sc-hold-65 { animation-name: sc-hold-65; }
+@keyframes sc-hold-65 {
+  0% { opacity: 0; transform: translateY(8px); }
+  2%, 62% { opacity: 1; transform: none; }
+  65%, 100% { opacity: 0; transform: none; }
+}
+.sc-hold-15 { animation-name: sc-hold-15; }
+@keyframes sc-hold-15 {
+  0% { opacity: 0; transform: translateY(8px); }
+  2%, 12% { opacity: 1; transform: none; }
+  15%, 100% { opacity: 0; transform: none; }
+}
+.sc-hold-10 { animation-name: sc-hold-10; }
+@keyframes sc-hold-10 {
+  0% { opacity: 0; transform: translateY(8px); }
+  2%, 8% { opacity: 1; transform: none; }
+  10%, 100% { opacity: 0; transform: none; }
+}
+
 /* ---------- windowed visibility (transient elements) ---------- */
 .sc-w10,
 .sc-w18,
@@ -304,6 +362,20 @@
   92%, 100% { transform: translate(260px, 150px) scale(1); opacity: 0; }
 }
 
+/* TravWare (11s loop, stage coords): move to Search → click → away */
+.sc-cursor-trav {
+  animation-name: sc-cursor-trav;
+}
+@keyframes sc-cursor-trav {
+  0%, 12% { transform: translate(360px, 220px) scale(1); opacity: 0; }
+  15% { opacity: 1; }
+  19%, 20% { transform: translate(300px, 95px) scale(1); }
+  21% { transform: translate(300px, 95px) scale(0.75); }
+  22.5% { transform: translate(300px, 95px) scale(1); }
+  28% { transform: translate(360px, 220px) scale(1); opacity: 1; }
+  32%, 100% { transform: translate(360px, 220px) scale(1); opacity: 0; }
+}
+
 /* HR (11s loop, kanban-canvas coords): drag Salma → Hired,
    then drag Nour → Interview (mirrors the cards' sc-move2 windows) */
 .sc-cursor-hr {
@@ -423,6 +495,16 @@
     opacity: 0;
   }
   .sc {
+    opacity: 1;
+    transform: none;
+  }
+  .sc-stay,
+  .sc-hold-95,
+  .sc-hold-85,
+  .sc-hold-75,
+  .sc-hold-65,
+  .sc-hold-15,
+  .sc-hold-10 {
     opacity: 1;
     transform: none;
   }

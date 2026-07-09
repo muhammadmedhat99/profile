@@ -24,7 +24,7 @@ export function Skills() {
                 <span className="flex size-10 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
                   <group.icon className="size-5" />
                 </span>
-                <h3 className="font-display text-lg font-semibold">
+                <h3 className="font-display text-base font-semibold sm:text-lg">
                   {group.title}
                 </h3>
               </div>

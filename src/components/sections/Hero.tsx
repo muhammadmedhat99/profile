@@ -16,7 +16,7 @@ export function Hero() {
 
       <Container className="py-24 sm:py-32">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-4 py-1.5 text-sm font-medium text-accent-500">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-4 py-1.5 text-xs font-medium text-accent-500 sm:text-sm">
             <span className="relative flex size-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-500 opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-accent-600" />
@@ -24,7 +24,7 @@ export function Hero() {
             {site.availability}
           </span>
 
-          <h1 className="mt-8 font-display text-5xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+          <h1 className="mt-8 font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">
             {site.hero.headlineLead}{" "}
             <span className="bg-linear-to-r from-accent-500 to-secondary bg-clip-text text-transparent">
               {site.hero.headlineHighlight}
@@ -32,7 +32,7 @@ export function Hero() {
             {site.hero.headlineTrail}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-xl">
             {site.hero.intro}
           </p>
 

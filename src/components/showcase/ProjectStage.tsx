@@ -77,21 +77,21 @@ export function ProjectStage({
 
         {/* info rail — the real content */}
         <div className="min-w-0">
-          <p className="font-display text-sm font-bold tracking-widest text-(--pa)">
+          <p className="font-display text-xs font-bold tracking-widest text-(--pa) sm:text-sm">
             {String(index + 1).padStart(2, "0")}
             <span className="text-faint"> / {String(total).padStart(2, "0")}</span>
           </p>
-          <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-balance sm:text-4xl">
             {project.title}
           </h3>
-          <p className="mt-2 text-lg font-medium text-(--pa)">
+          <p className="mt-2 text-base font-medium text-(--pa) sm:text-lg">
             {project.tagline}
           </p>
-          <p className="mt-4 leading-relaxed text-muted">
+          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
             {project.description}
           </p>
           {project.role && (
-            <p className="mt-4 text-sm text-faint">
+            <p className="mt-4 text-xs text-faint sm:text-sm">
               Role · <span className="font-medium text-foreground/85">{project.role}</span>
             </p>
           )}

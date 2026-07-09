@@ -31,20 +31,22 @@ export function Experience() {
                 <span className="size-1.5 rounded-full bg-accent-500" />
               </span>
 
-              <p className="text-sm font-semibold tracking-wide text-accent-600 uppercase">
+              <p className="text-xs font-semibold tracking-wide text-accent-600 uppercase sm:text-sm">
                 {item.period}
                 <span className="font-medium text-faint normal-case">
                   {" "}
                   · {item.location}
                 </span>
               </p>
-              <h3 className="mt-2 font-display text-2xl font-bold">
+              <h3 className="mt-2 font-display text-xl font-bold sm:text-2xl">
                 {item.role}
                 <span className="text-muted"> · {item.company}</span>
               </h3>
-              <p className="mt-3 text-muted">{item.summary}</p>
+              <p className="mt-3 text-sm text-muted sm:text-base">
+                {item.summary}
+              </p>
 
-              <ul className="mt-4 space-y-2 text-muted">
+              <ul className="mt-4 space-y-2 text-sm text-muted sm:text-base">
                 {item.highlights.map((highlight) => (
                   <li key={highlight} className="flex gap-3">
                     <span

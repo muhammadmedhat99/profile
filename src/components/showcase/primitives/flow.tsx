@@ -8,6 +8,9 @@ type FlowNodeProps = {
   at?: number;
   /** Loop-time (s) the node lights up (accent flash). */
   flashAt?: number;
+  /** Hold to loop end (sc-stay) instead of the rolling sc-in — for
+      nodes inside a window that exits itself. */
+  stay?: boolean;
   className?: string;
   style?: React.CSSProperties;
   /** Optional effect overlay (e.g. OCR scan line), clipped to the node. */
@@ -21,6 +24,7 @@ export function FlowNode({
   sub,
   at = 0,
   flashAt,
+  stay = false,
   className,
   style,
   children,
@@ -28,7 +32,8 @@ export function FlowNode({
   return (
     <div
       className={cn(
-        "sc sc-in sc-flash absolute flex items-center gap-2 rounded-lg border border-white/10 bg-surface-muted/90 px-2.5 py-2 shadow-md",
+        "sc sc-flash absolute flex items-center gap-2 rounded-lg border border-white/10 bg-surface-muted/90 px-2.5 py-2 shadow-md",
+        stay ? "sc-stay" : "sc-in",
         className,
       )}
       style={{
@@ -62,23 +67,28 @@ export function FlowNode({
 /**
  * Dashed connector lines for a fixed-size (px) canvas. Paths are drawn in
  * the canvas's pixel coordinate system so Packets can share them 1:1.
+ * Pass `ats` to fade each edge in at its own loop-time (workflow "generation").
  */
 export function FlowEdges({
   paths,
+  ats,
   className,
 }: {
   paths: readonly string[];
+  ats?: readonly number[];
   className?: string;
 }) {
   return (
     <svg className={cn("absolute inset-0 size-full", className)} fill="none">
-      {paths.map((d) => (
+      {paths.map((d, i) => (
         <path
           key={d}
           d={d}
           stroke="rgb(255 255 255 / 0.12)"
           strokeWidth="1.5"
           strokeDasharray="4 4"
+          className={ats ? "sc sc-stay" : undefined}
+          style={ats ? cssVars({ "--at": `${ats[i]}s` }) : undefined}
         />
       ))}
     </svg>

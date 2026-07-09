@@ -4,6 +4,11 @@ type ChatBubbleProps = {
   side?: "left" | "right";
   /** Loop-time (s) the bubble appears. */
   at: number;
+  /**
+   * Visible % of the loop (exit-synchronized narrative scenes).
+   * Omit for the default rolling `sc-in` behavior.
+   */
+  hold?: 95 | 85 | 75 | 65 | 15 | 10;
   className?: string;
   children: React.ReactNode;
 };
@@ -11,13 +16,15 @@ type ChatBubbleProps = {
 export function ChatBubble({
   side = "left",
   at,
+  hold,
   className,
   children,
 }: ChatBubbleProps) {
   return (
     <div
       className={cn(
-        "sc sc-in max-w-[85%] rounded-xl px-2.5 py-1.5 text-[10px] leading-snug",
+        "sc max-w-[85%] rounded-xl px-2.5 py-1.5 text-[10px] leading-snug",
+        hold ? `sc-hold-${hold}` : "sc-in",
         side === "right"
           ? "ml-auto rounded-br-sm bg-(--pa)/90 font-medium text-background"
           : "mr-auto rounded-bl-sm bg-white/8 text-foreground/90",

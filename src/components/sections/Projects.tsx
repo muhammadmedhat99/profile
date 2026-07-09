@@ -11,6 +11,7 @@ import { HrDemo } from "@/components/showcase/demos/HrDemo";
 import { LmsDemo } from "@/components/showcase/demos/LmsDemo";
 import { RpaDemo } from "@/components/showcase/demos/RpaDemo";
 import { SlidesDemo } from "@/components/showcase/demos/SlidesDemo";
+import { TravwareDemo } from "@/components/showcase/demos/TravwareDemo";
 import { projects, type ProjectId } from "@/content/projects";
 import { useAnimationPause } from "@/hooks/useAnimationPause";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,7 @@ const DEMOS: Record<ProjectId, React.ComponentType> = {
   lms: LmsDemo,
   commerce: CommerceDemo,
   hr: HrDemo,
+  travware: TravwareDemo,
 };
 
 /** Arrow control with a subtle magnetic pull toward the cursor. */
@@ -118,7 +120,7 @@ export function Projects() {
           <SectionHeading
             eyebrow="Projects"
             title="Live product showcases"
-            description="Five enterprise products I've helped build — each rendered as a running demo, not a screenshot."
+            description="Enterprise products I've helped build — each rendered as a running demo, not a screenshot."
           />
         </Reveal>
 
@@ -137,7 +139,7 @@ export function Projects() {
                   onClick={() => go(i)}
                   aria-current={i === active}
                   className={cn(
-                    "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-300 sm:text-sm",
+                    "rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors duration-300 sm:px-3.5 sm:py-1.5 sm:text-xs md:text-sm",
                     i === active
                       ? "border-transparent text-background"
                       : "border-border text-muted hover:border-accent-400 hover:text-foreground",
@@ -146,10 +148,7 @@ export function Projects() {
                     i === active ? { backgroundColor: project.accent } : undefined
                   }
                 >
-                  <span className="sm:hidden">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="hidden sm:inline">{project.label}</span>
+                  {project.label}
                 </button>
               ))}
             </div>
@@ -180,7 +179,7 @@ export function Projects() {
             onPointerUp={onPointerUp}
             aria-roledescription="carousel"
             aria-label="Project showcases"
-            className="mt-10 touch-pan-y overflow-hidden rounded-3xl outline-none select-none [perspective:1600px] focus-visible:ring-2 focus-visible:ring-accent-500/60"
+            className="mt-10 touch-pan-y overflow-hidden rounded-3xl outline-none select-none perspective-[1600px] focus-visible:ring-2 focus-visible:ring-accent-500/60"
           >
             <div
               className="sc-track"

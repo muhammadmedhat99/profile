@@ -6,7 +6,7 @@ export function Cursor({
   variant,
   className,
 }: {
-  variant: "shop" | "slides" | "hr";
+  variant: "shop" | "slides" | "hr" | "trav";
   className?: string;
 }) {
   return (

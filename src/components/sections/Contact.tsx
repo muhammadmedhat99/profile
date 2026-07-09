@@ -22,16 +22,16 @@ export function Contact() {
           </div>
 
           <Reveal className="relative mx-auto max-w-2xl">
-            <span className="text-sm font-semibold tracking-widest text-accent-500 uppercase">
+            <span className="text-xs font-semibold tracking-widest text-accent-500 uppercase sm:text-sm">
               Contact
             </span>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl">
               Let&apos;s build something{" "}
               <span className="bg-linear-to-r from-accent-500 to-secondary bg-clip-text text-transparent">
                 great together
               </span>
             </h2>
-            <p className="mt-4 text-lg text-muted">
+            <p className="mt-4 text-base text-muted sm:text-lg">
               Have a project in mind, or a team that needs a senior frontend
               hand? My inbox is always open.
             </p>

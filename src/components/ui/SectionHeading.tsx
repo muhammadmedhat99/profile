@@ -23,13 +23,15 @@ export function SectionHeading({
         className,
       )}
     >
-      <span className="text-sm font-semibold tracking-widest text-accent-600 uppercase">
+      <span className="text-xs font-semibold tracking-widest text-accent-600 uppercase sm:text-sm">
         {eyebrow}
       </span>
-      <h2 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+      <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
         {title}
       </h2>
-      {description && <p className="mt-4 text-lg text-muted">{description}</p>}
+      {description && (
+        <p className="mt-4 text-base text-muted sm:text-lg">{description}</p>
+      )}
     </div>
   );
 }
