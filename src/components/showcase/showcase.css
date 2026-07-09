@@ -1,0 +1,476 @@
+/* ============================================================
+   Showcase animation system
+   ------------------------------------------------------------
+   Every scene root sets:
+     --loop : master loop duration (e.g. 14s)
+     --pa   : project accent color
+   Animated elements use `.sc` + a keyframe class, and set
+     --at : moment (seconds into the loop) the element activates
+   The negative-delay trick phase-shifts a shared keyframe onto
+   the master loop: delay = --at minus one full loop, so every
+   element is mid-cycle from t=0 and stays in sync forever.
+   Only transform / opacity / filter / SVG dash are animated.
+   ============================================================ */
+
+@property --sc-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.sc {
+  animation-duration: var(--loop, 12s);
+  animation-delay: calc(var(--at, 0s) - var(--loop, 12s));
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Pause everything when the showcase is offscreen */
+[data-sc-paused] *,
+[data-sc-paused] *::before,
+[data-sc-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- persistent enter (lives one full loop, rolling reset) ---------- */
+.sc-in {
+  opacity: 0;
+  animation-name: sc-in;
+}
+@keyframes sc-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  2.5% {
+    opacity: 1;
+    transform: none;
+  }
+  97% {
+    opacity: 1;
+    transform: none;
+  }
+  /* fade-only exit — the rolling reset stays almost invisible */
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* ---------- windowed visibility (transient elements) ---------- */
+.sc-w10,
+.sc-w18,
+.sc-w30 {
+  opacity: 0;
+}
+.sc-w10 {
+  animation-name: sc-w10;
+}
+.sc-w18 {
+  animation-name: sc-w18;
+}
+.sc-w30 {
+  animation-name: sc-w30;
+}
+@keyframes sc-w10 {
+  0%, 12%, 100% { opacity: 0; transform: translateY(6px); }
+  2%, 10% { opacity: 1; transform: none; }
+}
+@keyframes sc-w18 {
+  0%, 21%, 100% { opacity: 0; transform: translateY(6px); }
+  2%, 18% { opacity: 1; transform: none; }
+}
+@keyframes sc-w30 {
+  0%, 33%, 100% { opacity: 0; transform: translateY(6px); }
+  2%, 30% { opacity: 1; transform: none; }
+}
+
+/* ---------- charts ---------- */
+.sc-grow-y {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation-name: sc-grow-y;
+}
+@keyframes sc-grow-y {
+  0% { transform: scaleY(0); }
+  7%, 96% { transform: scaleY(var(--v, 1)); }
+  100% { transform: scaleY(0); }
+}
+
+.sc-grow-x {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation-name: sc-grow-x;
+}
+@keyframes sc-grow-x {
+  0% { transform: scaleX(0); }
+  10%, 96% { transform: scaleX(var(--v, 1)); }
+  100% { transform: scaleX(0); }
+}
+
+/* SVG line draw — element needs pathLength={1} */
+.sc-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: sc-draw;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes sc-draw {
+  0% { stroke-dashoffset: 1; }
+  14%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+
+/* progress ring — circle with pathLength={1}, --v = fraction filled */
+.sc-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: sc-ring;
+}
+@keyframes sc-ring {
+  0% { stroke-dashoffset: 1; }
+  12%, 96% { stroke-dashoffset: calc(1 - var(--v, 0.7)); }
+  100% { stroke-dashoffset: 1; }
+}
+
+/* ---------- number counter ---------- */
+.sc-count {
+  animation-name: sc-count;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  counter-reset: scn calc(var(--sc-n));
+}
+.sc-count::after {
+  content: counter(scn);
+}
+@keyframes sc-count {
+  0% { --sc-n: 0; }
+  14%, 100% { --sc-n: var(--sc-target, 100); }
+}
+
+/* ---------- node flash (workflow steps lighting up) ----------
+   NOTE: sets no `position` — callers must already be positioned
+   (absolute/relative) so the ::after overlay can anchor. */
+.sc-flash::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--pa);
+  box-shadow: 0 0 16px -2px var(--pa);
+  opacity: 0;
+  pointer-events: none;
+  animation: sc-flash var(--loop, 12s) linear infinite;
+  animation-delay: calc(var(--flash-at, var(--at, 0s)) - var(--loop, 12s));
+}
+@keyframes sc-flash {
+  0%, 14%, 100% { opacity: 0; }
+  1.5%, 10% { opacity: 1; }
+}
+
+/* ---------- traveling packet along an SVG path ---------- */
+.sc-travel {
+  offset-rotate: 0deg;
+  animation-name: sc-travel;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  opacity: 0;
+}
+@keyframes sc-travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  1% { opacity: 1; }
+  8% { opacity: 1; }
+  9%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* ---------- toast ---------- */
+.sc-toast {
+  opacity: 0;
+  animation-name: sc-toast;
+}
+@keyframes sc-toast {
+  0%, 26%, 100% { opacity: 0; transform: translateY(14px) scale(0.97); }
+  3%, 20% { opacity: 1; transform: none; }
+}
+
+/* ---------- stamp / pop (badges, ticks) ---------- */
+.sc-pop {
+  opacity: 0;
+  animation-name: sc-pop;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes sc-pop {
+  0% { opacity: 0; transform: scale(1.5); }
+  3% { opacity: 1; transform: scale(1); }
+  96% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+
+/* ---------- sweeps ---------- */
+/* vertical OCR scan line */
+.sc-scan {
+  opacity: 0;
+  animation-name: sc-scan;
+  animation-timing-function: linear;
+}
+@keyframes sc-scan {
+  0%, 100% { transform: translateY(-140%); opacity: 0; }
+  1% { opacity: 1; }
+  9% { transform: translateY(240%); opacity: 1; }
+  11% { opacity: 0; }
+}
+
+/* diagonal sheen (certificate unlock, glass glint) */
+.sc-sheen {
+  opacity: 0;
+  animation-name: sc-sheen;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes sc-sheen {
+  0%, 100% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
+  1% { opacity: 0.9; }
+  8% { transform: translateX(260%) skewX(-18deg); opacity: 0.9; }
+  10% { opacity: 0; }
+}
+
+/* ---------- pipeline chip: 4 stops across a board ---------- */
+.sc-stops4 {
+  opacity: 0;
+  animation-name: sc-stops4;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+@keyframes sc-stops4 {
+  0% { transform: translateX(0); opacity: 0; }
+  2%, 16% { transform: translateX(0); opacity: 1; }
+  22%, 36% { transform: translateX(var(--x1, 60px)); opacity: 1; }
+  42%, 56% { transform: translateX(var(--x2, 120px)); opacity: 1; }
+  62%, 86% { transform: translateX(var(--x3, 180px)); opacity: 1; }
+  90%, 100% { transform: translateX(var(--x3, 180px)); opacity: 0; }
+}
+
+/* ---------- kanban card: move between two columns ---------- */
+.sc-move2 {
+  opacity: 0;
+  animation-name: sc-move2;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+@keyframes sc-move2 {
+  0% { transform: translate(0, 0); opacity: 0; }
+  2%, 34% { transform: translate(0, 0); opacity: 1; }
+  42%, 96% { transform: translate(var(--mx, 100px), var(--my, 0px)); opacity: 1; }
+  100% { transform: translate(var(--mx, 100px), var(--my, 0px)); opacity: 0; }
+}
+
+/* ============================================================
+   Animated cursor — "someone is using the app"
+   Scene-specific waypoint keyframes; scale dips = clicks.
+   ============================================================ */
+.sc-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.7));
+  animation-duration: var(--loop, 12s);
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+/* Commerce (11s loop, stage coords): drift in → click product → drift out */
+.sc-cursor-shop {
+  animation-name: sc-cursor-shop;
+}
+@keyframes sc-cursor-shop {
+  0%, 12% { transform: translate(270px, 210px) scale(1); opacity: 0; }
+  16% { opacity: 1; }
+  21%, 22.5% { transform: translate(86px, 80px) scale(1); }
+  23.5% { transform: translate(86px, 80px) scale(0.75); }
+  25% { transform: translate(86px, 80px) scale(1); }
+  32% { transform: translate(210px, 180px) scale(1); opacity: 1; }
+  36%, 100% { transform: translate(270px, 210px) scale(1); opacity: 0; }
+}
+
+/* Slides (12s loop, stage coords): move to AI suggestion → click → away */
+.sc-cursor-slides {
+  animation-name: sc-cursor-slides;
+}
+@keyframes sc-cursor-slides {
+  0%, 66% { transform: translate(260px, 150px) scale(1); opacity: 0; }
+  70% { opacity: 1; }
+  78%, 79.5% { transform: translate(455px, 105px) scale(1); }
+  80.5% { transform: translate(455px, 105px) scale(0.75); }
+  82% { transform: translate(455px, 105px) scale(1); }
+  88% { transform: translate(370px, 170px) scale(1); opacity: 1; }
+  92%, 100% { transform: translate(260px, 150px) scale(1); opacity: 0; }
+}
+
+/* HR (11s loop, kanban-canvas coords): drag Salma → Hired,
+   then drag Nour → Interview (mirrors the cards' sc-move2 windows) */
+.sc-cursor-hr {
+  animation-name: sc-cursor-hr;
+}
+@keyframes sc-cursor-hr {
+  0%, 30% { transform: translate(180px, 100px) scale(1); opacity: 0; }
+  34% { opacity: 1; }
+  38%, 39% { transform: translate(140px, 18px) scale(1); }
+  39.5% { transform: translate(140px, 18px) scale(0.75); }
+  47.5% { transform: translate(236px, 18px) scale(0.75); }
+  49% { transform: translate(236px, 18px) scale(1); }
+  54%, 55.3% { transform: translate(44px, 56px) scale(1); }
+  55.8% { transform: translate(44px, 56px) scale(0.75); }
+  63.8% { transform: translate(140px, 56px) scale(0.75); }
+  65.5% { transform: translate(140px, 56px) scale(1); }
+  72% { transform: translate(200px, 100px) scale(1); opacity: 1; }
+  76%, 100% { transform: translate(200px, 100px) scale(1); opacity: 0; }
+}
+
+/* ============================================================
+   Ambient loops (self-timed, not tied to the master loop)
+   ============================================================ */
+.sc-ping {
+  animation: sc-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes sc-ping {
+  0% { transform: scale(0.55); opacity: 0.8; }
+  75%, 100% { transform: scale(1.7); opacity: 0; }
+}
+
+.sc-float {
+  animation: sc-float 7s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+@keyframes sc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.sc-blink {
+  animation: sc-blink 2.4s ease-in-out infinite;
+}
+@keyframes sc-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.sc-eq {
+  transform-origin: bottom;
+  animation: sc-eq 900ms ease-in-out infinite;
+  animation-delay: var(--eq-delay, 0s);
+}
+@keyframes sc-eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.sc-typing-dot {
+  animation: sc-typing 1s ease-in-out infinite;
+  animation-delay: var(--dot-delay, 0s);
+}
+@keyframes sc-typing {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* ============================================================
+   Stage & switcher
+   ============================================================ */
+.sc-stage {
+  contain: layout paint;
+}
+
+.sc-tilt {
+  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 400ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.sc-track {
+  display: flex;
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-panel {
+  transition:
+    filter 420ms ease,
+    opacity 600ms ease,
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sc-panel-moving {
+  filter: blur(3px);
+  transform: scale(0.965) rotateY(var(--panel-rot, 0deg));
+}
+
+.sc-parallax {
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   Reduced motion — freeze scenes in their completed state
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .sc,
+  .sc-flash::after,
+  .sc-ping,
+  .sc-float,
+  .sc-blink,
+  .sc-eq,
+  .sc-typing-dot,
+  .sc-cursor {
+    animation: none !important;
+  }
+  .sc-cursor {
+    opacity: 0;
+  }
+  .sc {
+    opacity: 1;
+    transform: none;
+  }
+  .sc-grow-y {
+    transform: scaleY(var(--v, 1));
+  }
+  .sc-grow-x {
+    transform: scaleX(var(--v, 1));
+  }
+  .sc-draw {
+    stroke-dashoffset: 0;
+  }
+  .sc-ring {
+    stroke-dashoffset: calc(1 - var(--v, 0.7));
+  }
+  .sc-count {
+    --sc-n: var(--sc-target, 0);
+  }
+  /* transient effects stay hidden */
+  .sc-w10,
+  .sc-w18,
+  .sc-w30,
+  .sc-travel,
+  .sc-scan,
+  .sc-sheen,
+  .sc-toast {
+    opacity: 0;
+  }
+  .sc-toast {
+    opacity: 1;
+    transform: none;
+  }
+  .sc-stops4 {
+    opacity: 1;
+    transform: translateX(var(--x3, 180px));
+  }
+  .sc-move2 {
+    opacity: 1;
+    transform: translate(var(--mx, 100px), var(--my, 0px));
+  }
+  .sc-track,
+  .sc-panel,
+  .sc-parallax,
+  .sc-tilt {
+    transition: none;
+  }
+  .sc-panel-moving {
+    filter: none;
+    transform: none;
+  }
+}

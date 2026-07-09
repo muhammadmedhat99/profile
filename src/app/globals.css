@@ -1,26 +1,92 @@
 @import "tailwindcss";
+@import "../components/showcase/showcase.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ---------- Typography ---------- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* ---------- Neutrals — rich black / dark slate ---------- */
+  --color-background: #0b0f14;
+  --color-surface: #151b23;
+  --color-surface-muted: #1b232e;
+  --color-border: #2a3441;
+  --color-foreground: #f5f7fa;
+  --color-muted: #94a3b8;
+  --color-faint: #64748b;
+
+  /* ---------- Secondary — soft blue ---------- */
+  --color-secondary: #7aa2f7;
+
+  /* ---------- Accent — electric cyan (dark-theme scale) ---------- */
+  --color-accent-50: #0c2e2b;
+  --color-accent-100: #103d39;
+  --color-accent-200: #155a54;
+  --color-accent-300: #1c837a;
+  --color-accent-400: #23bfb2;
+  --color-accent-500: #2ee6d6;
+  --color-accent-600: #1fd1c1;
+  --color-accent-700: #17b2a4;
+  --color-accent-800: #0f7f75;
+  --color-accent: #2ee6d6;
+
+  /* ---------- Radius & elevation ---------- */
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.3),
+    0 16px 40px -12px rgb(46 230 214 / 0.15);
+  --shadow-glow: 0 0 0 1px rgb(46 230 214 / 0.12),
+    0 8px 32px -8px rgb(46 230 214 / 0.25);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  /* keep anchored sections clear of the sticky navbar */
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-accent-500);
+  color: var(--color-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Scroll reveal ----------
+   Hidden state only applies when scripting is available,
+   so content is never invisible without JS. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
