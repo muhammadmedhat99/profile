@@ -376,6 +376,24 @@
   32%, 100% { transform: translate(360px, 220px) scale(1); opacity: 0; }
 }
 
+/* Chapter-G (12s loop, stage coords): click UAE tab, then KSA tab */
+.sc-cursor-chapter {
+  animation-name: sc-cursor-chapter;
+}
+@keyframes sc-cursor-chapter {
+  0%, 20% { transform: translate(280px, 200px) scale(1); opacity: 0; }
+  24% { opacity: 1; }
+  30%, 31.5% { transform: translate(123px, 67px) scale(1); }
+  32.5% { transform: translate(123px, 67px) scale(0.75); }
+  34% { transform: translate(123px, 67px) scale(1); }
+  45% { transform: translate(210px, 130px) scale(1); }
+  60%, 63% { transform: translate(185px, 67px) scale(1); }
+  64.5% { transform: translate(185px, 67px) scale(0.75); }
+  66% { transform: translate(185px, 67px) scale(1); }
+  72% { transform: translate(280px, 200px) scale(1); opacity: 1; }
+  76%, 100% { transform: translate(280px, 200px) scale(1); opacity: 0; }
+}
+
 /* HR (11s loop, kanban-canvas coords): drag Salma → Hired,
    then drag Nour → Interview (mirrors the cards' sc-move2 windows) */
 .sc-cursor-hr {

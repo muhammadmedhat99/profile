@@ -4,7 +4,8 @@ export type ProjectId =
   | "lms"
   | "commerce"
   | "hr"
-  | "travware";
+  | "travware"
+  | "chapterg";
 
 export type Project = {
   id: ProjectId;
@@ -82,5 +83,16 @@ export const projects: readonly Project[] = [
       "An Expedia-style travel platform covering the full booking journey — multi-tab search across flights, hotels and packages, live results with smart filters, interactive route maps, secure checkout and booking management, built to stay fast under heavy search traffic.",
     tech: ["Next.js", "TypeScript", "React Query", "Redux Toolkit", "i18n"],
     accent: "#fb7185",
+  },
+  {
+    id: "chapterg",
+    title: "Chapter-G — Multi-Market E-Commerce",
+    label: "Chapter-G",
+    tagline: "One brand, three markets.",
+    description:
+      "A yoga & sportswear e-commerce brand selling across Australia, the UAE and Saudi Arabia — localized storefronts with per-market currencies, Arabic/RTL support and regional catalogs, plus the operations dashboard that runs all three markets from one place.",
+    role: "Frontend — website & dashboard",
+    tech: ["Next.js", "TypeScript", "Redux Toolkit", "React Query", "i18n"],
+    accent: "#f472b6",
   },
 ];

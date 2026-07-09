@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectStage } from "@/components/showcase/ProjectStage";
+import { ChapterGDemo } from "@/components/showcase/demos/ChapterGDemo";
 import { CommerceDemo } from "@/components/showcase/demos/CommerceDemo";
 import { HrDemo } from "@/components/showcase/demos/HrDemo";
 import { LmsDemo } from "@/components/showcase/demos/LmsDemo";
@@ -23,6 +24,7 @@ const DEMOS: Record<ProjectId, React.ComponentType> = {
   commerce: CommerceDemo,
   hr: HrDemo,
   travware: TravwareDemo,
+  chapterg: ChapterGDemo,
 };
 
 /** Arrow control with a subtle magnetic pull toward the cursor. */
